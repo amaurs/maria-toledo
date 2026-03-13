@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="/">María Toledo</a></p>
+    </div>
+  </header>
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="/about/">about</a></li>
+        <li><a href="https://www.instagram.com/majesticness/?hl=es-la">ig</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="page">
+      {{ content }}
+    </div>
+  </div>
+  <footer>
+    <div class="container">
+      © {{ site.time | date: '%Y' }} María Toledo
+    </div>
+  </footer>
+</body>
+</html>
