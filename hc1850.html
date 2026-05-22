@@ -1,0 +1,90 @@
+---
+layout: default
+title: HC1850 Letter Codes
+permalink: /hc1850/
+---
+
+<style>
+  #hc1850-tool textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    resize: none;
+    outline: none;
+    text-transform: uppercase;
+    font-family: inherit;
+  }
+  #hc1850-tool textarea:focus { border-color: #888; }
+  #hc1850-output {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .hc-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 7px 10px;
+    min-width: 42px;
+  }
+  .hc-block.unknown { border-color: #f5c0c0; }
+  .hc-char { font-size: 1.2rem; font-weight: 700; line-height: 1; }
+  .hc-code { font-size: 0.78rem; font-weight: 600; margin-top: 4px; color: #888; }
+  .hc-block.unknown .hc-code { color: #e57373; }
+  #hc1850-hint { margin-top: 10px; font-size: 0.78rem; color: #aaa; }
+</style>
+
+<h2>HC1850 letter codes</h2>
+<p style="font-size:0.85rem;color:#888;margin:6px 0 14px">Type text — each character's machine code appears below it.</p>
+
+<div id="hc1850-tool">
+  <textarea id="hc-input" rows="3" placeholder="Type here…"></textarea>
+  <div id="hc1850-output"></div>
+  <p id="hc1850-hint"></p>
+</div>
+
+<script>
+(function () {
+  var MAP = {
+    'A':1,'B':2,'C':3,'D':4,'E':5,'F':6,'G':7,'H':8,'I':9,'J':10,
+    'K':11,'L':12,'M':13,'N':14,'O':15,'P':16,'Q':17,'R':18,'S':19,'T':20,
+    'U':21,'V':22,'W':23,'X':24,'Y':25,'Z':26,
+    '1':27,'2':28,'3':29,'4':30,'5':31,'6':32,'7':33,'8':34,'9':35,'0':36,
+    '&':37,'?':38,'!':39,',':40,'.':41,'-':42,'(':43,')':44,
+    'Â':45,'Ä':46,'Å':47,'Æ':48,'Ç':49,'È':50,'É':51,
+    'Ñ':52,'Ö':53,'Ø':54,'Ü':55
+  };
+
+  var inp = document.getElementById('hc-input');
+  var out = document.getElementById('hc1850-output');
+  var hint = document.getElementById('hc1850-hint');
+
+  inp.addEventListener('input', function () {
+    var text = inp.value.toUpperCase();
+    out.innerHTML = '';
+    var unknown = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === ' ' || ch === '\n') {
+        var sp = document.createElement('div');
+        sp.style.width = '14px';
+        out.appendChild(sp);
+        continue;
+      }
+      var code = MAP[ch];
+      var block = document.createElement('div');
+      block.className = 'hc-block' + (code !== undefined ? '' : ' unknown');
+      block.innerHTML = '<span class="hc-char">' + ch + '</span>'
+        + '<span class="hc-code">' + (code !== undefined ? String(code).padStart(2, '0') : '—') + '</span>';
+      out.appendChild(block);
+      if (code === undefined) unknown++;
+    }
+    hint.textContent = unknown ? unknown + ' character(s) not supported by HC1850' : '';
+  });
+})();
+</script>
