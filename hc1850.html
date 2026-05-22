@@ -75,10 +75,11 @@ permalink: /hc1850/
         out.appendChild(sp);
         continue;
       }
+      var display = ch === ' ' ? '_' : ch;
       var code = MAP[ch];
       var block = document.createElement('div');
       block.className = 'hc-block' + (code !== undefined ? '' : ' unknown');
-      block.innerHTML = '<span class="hc-char">' + ch + '</span>'
+      block.innerHTML = '<span class="hc-char">' + display + '</span>'
         + '<span class="hc-code">' + (code !== undefined ? String(code).padStart(2, '0') : '—') + '</span>';
       out.appendChild(block);
       if (code === undefined) unknown++;
